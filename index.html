@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Do Wildfires Start? | Alan Jiang</title>
+<meta name="description" content="Bayesian networks for daily wildfire ignition risk in San Diego County. CSE 150A team project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#141415; --card:#0b0b0c; --text:#dcd8d2; --muted:#9a968f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.6; }
+  main { max-width:880px; margin:0 auto; padding:64px 24px 96px; }
+  h1, h2 { font-family:"Instrument Serif",serif; font-weight:400; text-transform:uppercase; letter-spacing:.02em; }
+  h1 { font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.05; margin:0 0 12px; }
+  h2 { font-size:1.8rem; margin:56px 0 16px; }
+  .sub { color:var(--muted); margin:0 0 32px; }
+  a { color:var(--text); }
+  .links { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
+  .btn { background:var(--card); border-radius:999px; padding:10px 20px; text-decoration:none; font-weight:500; transition:opacity .2s; }
+  .btn:hover { opacity:.75; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .stat { background:var(--card); border-radius:16px; padding:20px; }
+  .stat b { display:block; font-size:1.8rem; font-weight:600; }
+  .stat span { color:var(--muted); font-size:.92rem; }
+  figure { margin:24px 0; background:var(--card); border-radius:16px; padding:16px; }
+  figure img { width:100%; border-radius:10px; background:#fff; display:block; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:10px; }
+  ul { padding-left:20px; }
+  footer { color:var(--muted); font-size:.9rem; margin-top:64px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where Do Wildfires Start?</h1>
+  <p class="sub">Bayesian networks for daily wildfire ignition risk in San Diego County &middot; CSE 150A, UC San Diego, Fall 2026</p>
+
+  <div class="links">
+    <a class="btn" href="report/report.pdf">Read the full report (PDF)</a>
+    <a class="btn" href="https://github.com/jiangalan21/wildfire-ignition-risk">View the code</a>
+    <a class="btn" href="https://jiangalan21.github.io/projects.html">More projects</a>
+  </div>
+
+  <p>We predicted the daily chance of a wildfire starting in each one-square-mile cell of San Diego County from weather, terrain, vegetation and each cell's own fire history, then compared eight discrete Bayesian network structures: hand-built, learned from data, and with a hidden weather variable.</p>
+
+  <div class="stats">
+    <div class="stat"><b>17M</b><span>cell-days in the modeling table (2015&ndash;2024)</span></div>
+    <div class="stat"><b>8</b><span>network structures compared</span></div>
+    <div class="stat"><b>0.829</b><span>ROC-AUC of the best model on held-out 2023&ndash;2024</span></div>
+  </div>
+
+  <h2>What we found</h2>
+  <ul>
+    <li>The network learned by BIC hill climbing beat every hand-built structure on the held-out years (3.4 million cell-days, 535 fires).</li>
+    <li>Recent fire history in a cell is by far the strongest signal.</li>
+    <li>Temperature adds some information. Humidity, wind and vegetation add little once fire history and temperature are known.</li>
+  </ul>
+
+  <figure>
+    <img src="report/figures/dag_hillclimb.png" alt="Bayesian network structure learned by BIC hill climbing">
+    <figcaption>The structure learned by hill climbing from the training years, the best performer on the test set.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="report/figures/bin_fire_rates.png" alt="Fire rate by bin for each input variable">
+    <figcaption>Fire rate by bin for each variable, the first look at which signals matter.</figcaption>
+  </figure>
+
+  <h2>My role</h2>
+  <p>I designed the experimental network structures (models E&ndash;H): a fuel-structure network, an expert network without weather, a fuel-and-burn-history-only network, and the greedy BIC hill-climbing search that learned the best-performing structure. I also added the generalization and stability analyses, which check that the learned structure holds up across training splits and parent limits.</p>
+
+  <h2>Data</h2>
+  <p>USDA Forest Service FPA-FOD wildfire records (7th edition), gridMET daily weather, LANDFIRE 2025 vegetation and USGS elevation, joined on a one-square-mile grid. Sources are cited in the report.</p>
+
+  <footer>Team: Dzaiddin Khazani, Natalin Duangpanya, Alan Jiang, Richard Zamfir, Destin Tanjuaquio. Each person's contributions are listed in the report.</footer>
+</main>
+</body>
+</html>
