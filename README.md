@@ -2,7 +2,7 @@
 
 A CSE 150A (UC San Diego, Fall 2026) team project that predicts the daily chance of a wildfire starting in each one-square-mile cell of San Diego County, using weather, terrain, vegetation and the cell's own fire history.
 
-**[Read the full report (PDF)](report/report.pdf)**
+**[Project page](https://jiangalan21.github.io/wildfire-ignition-risk/)** · **[Full report (PDF)](report/report.pdf)**
 
 ## Results
 
